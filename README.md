@@ -22,7 +22,7 @@ and generates JSON reports.
 - `src/analyze.js`: pure functions that compute statistics (overall and per user)
 - `src/cli.js`: parses command-line options (`--user`)
 - `src/services/todoService.js`: fetches todos via axios
-- `test/`: unit tests (`node:test`)
+- `test/`: unit tests (`node:test`) for `analyze`, `cli` and `todoService`
 
 ## Notes
 
@@ -58,8 +58,9 @@ Prints and saves the report for one user only. An unknown or invalid id prints a
 
 ## Development
 
+    npm install         # install dependencies
     npm test            # run the unit tests
     npm run lint        # check the code style with ESLint
     npm run coverage    # run the tests and print a coverage report
 
-Pull requests are checked by GitHub Actions on Node 22 and 24.
+GitHub Actions runs `npm run lint` and `npm test` on Node 22 and 24 for every push to `main` and every pull request.
